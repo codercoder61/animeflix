@@ -26,7 +26,6 @@ interface AnimeTitle {
   genres?: string
   anime_image?: string
   airYear?: string | number | null
-  trailer?: string
   studio?: string
   synopsis?: string
   status?: string
@@ -72,24 +71,6 @@ const getList = <T,>(data: unknown, keys: string[]): T[] => {
   }
 
   return []
-}
-
-const getTrailerEmbedUrl = (trailer?: string) => {
-  if (!trailer) return null
-
-  try {
-    const url = new URL(trailer)
-    const videoId = url.hostname.includes('youtu.be')
-      ? url.pathname.slice(1)
-      : url.searchParams.get('v')
-
-    if (videoId) return `https://www.youtube.com/embed/${videoId}`
-    if (url.pathname.includes('/embed/')) return trailer
-  } catch {
-    return null
-  }
-
-  return null
 }
 
 const getPaginationRange = (
@@ -419,26 +400,6 @@ useEffect(() => {
             </div>
           )}
 
-          {animeTitle && getTrailerEmbedUrl(animeTitle.trailer) && (
-            <section className="rounded-2xl border border-border/70 bg-card/80 p-4 shadow-sm sm:p-5" aria-labelledby="trailer-heading">
-              <div className="mb-4 flex items-end justify-between gap-4">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Preview</p>
-                  <h2 id="trailer-heading" className="mt-1 text-xl font-bold">Official trailer</h2>
-                </div>
-                <span className="hidden text-xs text-muted-foreground sm:block">Watch before you start</span>
-              </div>
-              <div className="relative mx-auto aspect-video w-full max-w-3xl overflow-hidden rounded-xl bg-black shadow-lg ring-1 ring-white/10">
-                <iframe
-                  src={getTrailerEmbedUrl(animeTitle.trailer) ?? undefined}
-                  title={`${animeTitle.anime_name ?? 'Anime'} trailer`}
-                  className="absolute inset-0 h-full w-full border-0"
-                  allow="autoplay; encrypted-media; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-            </section>
-          )}
         </section>
 
         {/* Episode selector */}
