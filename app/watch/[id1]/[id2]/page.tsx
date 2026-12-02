@@ -413,7 +413,7 @@ useEffect(() => {
               {animeTitle.synopsis && (
                 <div className="mt-5 border-t border-border/70 pt-5">
                   <h2 className="mb-2 text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">Synopsis</h2>
-                  <p className="max-w-4xl text-sm leading-7 text-muted-foreground sm:text-base">{animeTitle.synopsis}</p>
+                  <p className="w-full text-sm leading-7 text-muted-foreground sm:text-base">{animeTitle.synopsis}</p>
                 </div>
               )}
             </div>
